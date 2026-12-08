@@ -33,8 +33,23 @@ class Program
             trains[i].Time = Console.ReadLine();
         }
 
+        // Поезд нөмірі бойынша көпіршікті сұрыптау
+        for (int i = 0; i < trains.Length - 1; i++)
+        {
+            for (int j = 0; j < trains.Length - 1 - i; j++)
+            {
+                if (trains[j].Number > trains[j + 1].Number)
+                {
+                    TRAIN temp = trains[j];
+                    trains[j] = trains[j + 1];
+                    trains[j + 1] = temp;
+                }
+            }
+        }
+
         // Кесте шығару
         Console.WriteLine();
+        Console.WriteLine("Сұрыпталған кесте:");
         Console.WriteLine($"{"Пункт",-15}{"Нөмір",-10}{"Уақыты",-10}");
         for (int i = 0; i < trains.Length; i++)
         {
