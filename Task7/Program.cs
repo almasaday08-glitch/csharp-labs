@@ -55,5 +55,25 @@ class Program
         {
             Console.WriteLine($"{trains[i].Destination,-15}{trains[i].Number,-10}{trains[i].Time,-10}");
         }
+
+        // Поезд нөмірі бойынша іздеу
+        Console.WriteLine();
+        int search;
+        Console.Write("Іздейтін поезд нөмірі: ");
+        while (!int.TryParse(Console.ReadLine(), out search))
+            Console.Write("Сан енгізіңіз: ");
+
+        bool found = false;
+        for (int i = 0; i < trains.Length; i++)
+        {
+            if (trains[i].Number == search)
+            {
+                Console.WriteLine($"{trains[i].Destination,-15}{trains[i].Number,-10}{trains[i].Time,-10}");
+                found = true;
+            }
+        }
+
+        if (!found)
+            Console.WriteLine("табылмады");
     }
 }
