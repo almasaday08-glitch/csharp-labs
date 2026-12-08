@@ -1,0 +1,44 @@
+﻿using System;
+
+struct TRAIN
+{
+    public string Destination; // баратын пункті
+    public int Number;         // поезд нөмірі
+    public string Time;        // жүру уақыты
+}
+
+class Program
+{
+    static void Main()
+    {
+        Console.OutputEncoding = System.Text.Encoding.UTF8;
+
+        TRAIN[] trains = new TRAIN[5];
+
+        // 5 поезды енгізу
+        for (int i = 0; i < trains.Length; i++)
+        {
+            Console.WriteLine($"{i + 1}-поезд");
+
+            Console.Write("Баратын пункті: ");
+            trains[i].Destination = Console.ReadLine();
+
+            int number;
+            Console.Write("Поезд нөмірі: ");
+            while (!int.TryParse(Console.ReadLine(), out number))
+                Console.Write("Сан енгізіңіз: ");
+            trains[i].Number = number;
+
+            Console.Write("Жүру уақыты: ");
+            trains[i].Time = Console.ReadLine();
+        }
+
+        // Кесте шығару
+        Console.WriteLine();
+        Console.WriteLine($"{"Пункт",-15}{"Нөмір",-10}{"Уақыты",-10}");
+        for (int i = 0; i < trains.Length; i++)
+        {
+            Console.WriteLine($"{trains[i].Destination,-15}{trains[i].Number,-10}{trains[i].Time,-10}");
+        }
+    }
+}
